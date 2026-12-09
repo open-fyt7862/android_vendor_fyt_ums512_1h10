@@ -1,0 +1,4 @@
+The source and metadata in this branch are Apache-2.0 unless a file says otherwise.
+
+Files placed under units/<unit>/proprietary/ are private inputs owned by FYT, Unisoc or their suppliers. They are
+ignored by Git, are not covered by the Apache licence, and must not be published from this branch.

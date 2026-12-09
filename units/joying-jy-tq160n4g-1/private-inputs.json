@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "unit": "joying-jy-tq160n4g-1",
+  "stockBuild": "35420",
+  "files": {
+    "vendor/etc/wifi_board_config.ini": {"requiredWhen": "always", "sha256": "UNSET"},
+    "vendor/etc/wifi_board_config_aa.ini": {"requiredWhen": "always", "sha256": "UNSET"},
+    "vendor/etc/bluetooth/bt_configure_pskey.ini": {"requiredWhen": "bluetooth-path-a", "sha256": "UNSET"},
+    "vendor/etc/bluetooth/bt_configure_pskey_aa.ini": {"requiredWhen": "bluetooth-path-a", "sha256": "UNSET"},
+    "vendor/etc/bluetooth/bt_configure_rf.ini": {"requiredWhen": "bluetooth-path-a", "sha256": "UNSET"},
+    "vendor/etc/bluetooth/bt_configure_rf_aa.ini": {"requiredWhen": "bluetooth-path-a", "sha256": "UNSET"}
+  }
+}
