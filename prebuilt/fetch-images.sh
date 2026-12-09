@@ -23,7 +23,7 @@ while [ $# -gt 0 ]; do
     shift
 done
 [ -n "$UNIT" ] || { echo "--unit is required" >&2; exit 2; }
-case "$UNIT" in *[!a-z0-9-]*|'') echo "invalid unit name: $UNIT" >&2; exit 2;; esac
+case "$UNIT" in *[!a-z0-9_]*|'') echo "invalid unit name: $UNIT" >&2; exit 2;; esac
 
 U="$HERE/units/$UNIT/prebuilt"
 [ -f "$U/SHA256SUMS" ] || { echo "no unit $UNIT (missing $U/SHA256SUMS); units: $(ls "$HERE/units" | tr '\n' ' ')" >&2; exit 1; }

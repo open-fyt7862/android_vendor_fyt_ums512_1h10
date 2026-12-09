@@ -5,7 +5,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 [ "${1:-}" = "--unit" ] && [ $# -eq 2 ] || { echo "usage: prebuilt/verify-images.sh --unit <name>" >&2; exit 2; }
 UNIT=$2
-case "$UNIT" in *[!a-z0-9-]*|'') echo "invalid unit name: $UNIT" >&2; exit 2;; esac
+case "$UNIT" in *[!a-z0-9_]*|'') echo "invalid unit name: $UNIT" >&2; exit 2;; esac
 U="$HERE/units/$UNIT/prebuilt"
 [ -f "$U/SHA256SUMS" ] || { echo "missing $U/SHA256SUMS" >&2; exit 1; }
 sha256() {

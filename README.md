@@ -9,8 +9,8 @@ Community project, not affiliated with Joying, FYT or Unisoc. Part of [open-fyt7
 
 ## What's here
 
-One folder per head unit under `units/<unit>/`, chosen by `FYT_UNIT` in the device repo. Today:
-`units/joying-jy-tq160n4g-1/` (FYT build 35420).
+One folder per head unit under `units/<unit>/`, chosen by the lunch target in the device repo (`lunch lineage_<unit>-userdebug`). Today:
+`units/joying_jy_tq160n4g_1/` (FYT build 35420).
 
 | Path in `units/<unit>/` | Content | Source |
 |---|---|---|
@@ -36,7 +36,7 @@ From a LineageOS tree with the device repo at `device/fyt/ums512_1h10`:
 vendor/fyt/ums512_1h10/prebuilt/fetch-images.sh --unit <unit>
 vendor/fyt/ums512_1h10/prebuilt/verify-images.sh --unit <unit>
 cd device/fyt/ums512_1h10
-./tools/unit/new-unit.py "<official firmware>.zip" <unit>    # new unit: images + pins + unit.mk draft
+./tools/unit/new-unit.py "<official firmware>.zip" <unit>    # new unit: images + pins + unit makefile drafts
 ./extract-files.sh --unit <unit> /path/to/stock/system.img  # (re)extract the blobs
 ```
 
