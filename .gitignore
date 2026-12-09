@@ -4,3 +4,4 @@ units/*/prebuilt/socko.img
 # Written by tools/unit/new-unit.py for extract-files.sh; never committed.
 units/*/prebuilt/system.img
 *.part
+.fetch-images.*

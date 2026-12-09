@@ -28,4 +28,9 @@ vendor/fyt/ums512_1h10/prebuilt/fetch-images.sh --unit joying-jy-tq160n4g-1
 vendor/fyt/ums512_1h10/prebuilt/fetch-images.sh --unit joying-jy-tq160n4g-1 --with-socko
 ```
 
-The script checks each file against the SHA-256 above and refuses anything else.
+The fetcher stages and verifies each candidate before atomically replacing a selected-unit file. Run the independent
+read-only verifier before every build or release promotion:
+
+```bash
+vendor/fyt/ums512_1h10/prebuilt/verify-images.sh --unit joying-jy-tq160n4g-1
+```
