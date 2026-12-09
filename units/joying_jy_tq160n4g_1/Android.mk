@@ -16,6 +16,6 @@
 
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE),ums512_1h10)
+ifeq ($(TARGET_PRODUCT),lineage_joying_jy_tq160n4g_1)
 
 endif
