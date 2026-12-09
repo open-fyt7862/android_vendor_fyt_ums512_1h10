@@ -1,4 +1,10 @@
-# prebuilt/: stock images used as-is
+# Stock images (units/<unit>/prebuilt/)
+
+Each unit keeps its images in `units/<unit>/prebuilt/` with a `SHA256SUMS` file and a `release.txt` naming the
+GitHub release for the large ones. `fetch-images.sh --unit <unit>` downloads them, or with `--from <official zip>`
+extracts them from your own package. The table below is the Joying unit.
+
+## joying-jy-tq160n4g-1
 
 All files come unmodified from Joying's official firmware package for this unit, FYT build 35420
 (`Android 10.0 1024X600 1280X720 2023.8.31.zip`). There is no FYT kernel source, so the build reuses
@@ -18,8 +24,8 @@ GitHub refuses files over 100 MB, so `vendor.img` (and `socko.img`) are attached
 Get them with:
 
 ```bash
-vendor/fyt/ums512_1h10/prebuilt/fetch-images.sh            # vendor.img
-vendor/fyt/ums512_1h10/prebuilt/fetch-images.sh --with-socko
+vendor/fyt/ums512_1h10/prebuilt/fetch-images.sh --unit joying-jy-tq160n4g-1
+vendor/fyt/ums512_1h10/prebuilt/fetch-images.sh --unit joying-jy-tq160n4g-1 --with-socko
 ```
 
 The script checks each file against the SHA-256 above and refuses anything else.

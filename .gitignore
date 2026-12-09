@@ -1,4 +1,6 @@
-# Too large for git: attached to the stock-35420 GitHub release (prebuilt/fetch-images.sh).
-prebuilt/vendor.img
-prebuilt/socko.img
+# Too large for git: attached to each unit's GitHub release (prebuilt/fetch-images.sh).
+units/*/prebuilt/vendor.img
+units/*/prebuilt/socko.img
+# Written by tools/unit/new-unit.py for extract-files.sh; never committed.
+units/*/prebuilt/system.img
 *.part

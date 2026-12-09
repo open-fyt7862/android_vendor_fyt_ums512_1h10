@@ -1,0 +1,2 @@
+# GitHub release of this repo that holds this unit's large images (vendor.img, socko.img).
+stock-35420
