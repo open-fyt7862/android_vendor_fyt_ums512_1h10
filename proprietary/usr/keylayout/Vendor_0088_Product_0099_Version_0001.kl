@@ -1,0 +1,43 @@
+key 126   MEDIA_PLAY
+key 127   MEDIA_PAUSE
+key 86   MEDIA_STOP
+key 87   MEDIA_NEXT
+key 88   MEDIA_PREVIOUS
+key 89   MEDIA_REWIND
+key 90   MEDIA_FAST_FORWARD
+key 85   MEDIA_PLAY_PAUSE
+
+key 66    ENTER
+key 21   DPAD_LEFT
+key 22   DPAD_RIGHT
+key 23   DPAD_CENTER
+key 20   DPAD_DOWN
+key 19   DPAD_UP
+
+key 202   DPAD_LEFT
+key 203   DPAD_RIGHT
+
+key 24   VOLUME_UP
+key 25   VOLUME_DOWN
+key 164   VOLUME_MUTE
+
+key 234 SQL_BUTTON_KEY_FIVE
+
+key 4   BACK
+key 3	HOME
+
+key 5   CALL
+key 6   ENDCALL
+key 17   STAR
+key 18   POUND
+key 67    DEL
+key 7    0
+key 8     1
+key 9     2
+key 10     3
+key 11    4
+key 12    5
+key 13    6
+key 14    7
+key 15    8
+key 16    9

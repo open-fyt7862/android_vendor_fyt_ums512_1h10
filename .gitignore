@@ -1,0 +1,4 @@
+# Too large for git: attached to the stock-35420 GitHub release (prebuilt/fetch-images.sh).
+prebuilt/vendor.img
+prebuilt/socko.img
+*.part
