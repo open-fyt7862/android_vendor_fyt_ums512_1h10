@@ -11,7 +11,7 @@ the stock kernel, device tree blob and vendor partition.
 | `dtbo.img` | yes | `BOARD_PREBUILT_DTBOIMAGE` (not flashed by our OTA) | `235f1fce9416f0805129497a8f456e6f2207de5e18b0f800a406c31654eae586` |
 | `elable.img` | yes | logical `elable` partition in super | `3539185d101ef149acf7d60da04b080293924e9445270292476321c7892e3402` |
 | `vendor.img` | **no** (336 MB) | `BOARD_PREBUILT_VENDORIMAGE` | `d8285bec8ed75b2b8de6f4a5a3cbc3a9a5265777c0ec53e5c55bf175cb63506e` |
-| `socko.img` | **no** (57 MB) | nothing (reference only; the unit keeps its own) | `8f15a909b6505b4259d9b0ddda45c640f4507fd09880437f68f8a49392c55b2c` |
+| `socko.img` | **no** (75 MB) | nothing (reference only; the unit keeps its own) | `8f15a909b6505b4259d9b0ddda45c640f4507fd09880437f68f8a49392c55b2c` |
 
 GitHub refuses files over 100 MB, so `vendor.img` (and `socko.img`) are attached to the
 [`stock-35420` release](https://github.com/open-fyt7862/android_vendor_fyt_ums512_1h10/releases/tag/stock-35420).
