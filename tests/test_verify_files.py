@@ -4,13 +4,18 @@
 Every fixture is built in a temporary copy of the repository layout from synthetic bytes. No
 proprietary file is read, copied or needed.
 """
+import sys
+
+# The vendor checkout must stay clean for candidate/release builds (the device tree's
+# release-manifest.py check-tree): no __pycache__ from loading verify-files.py.
+sys.dont_write_bytecode = True
+
 import copy
 import hashlib
 import json
 import os
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 

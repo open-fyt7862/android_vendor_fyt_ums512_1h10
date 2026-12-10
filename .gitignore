@@ -1,4 +1,2 @@
 units/*/proprietary/**
 !units/*/proprietary/.gitkeep
-__pycache__/
-*.pyc

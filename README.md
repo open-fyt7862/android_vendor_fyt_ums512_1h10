@@ -16,7 +16,8 @@ units/<unit>/proprietary/.gitkeep   tracked: keeps the folder
 units/<unit>/proprietary/vendor/... ignored by Git: the private bytes, at their /vendor path
 ```
 
-Private bytes are never committed. `.gitignore` ignores everything under `units/*/proprietary/` except `.gitkeep`.
+Private bytes are never committed. `.gitignore` ignores everything under `units/*/proprietary/` except `.gitkeep`,
+and nothing else.
 
 ## Current inputs
 
@@ -70,18 +71,32 @@ argument form, the manifest and private-root paths, the manifest `schemaVersion`
 
 - at every build configuration (`tools/check-stock-files.py`), to check that every stock file the device installs
   is listed in the unit's `private-inputs.json` and required, so the verifier hashes it, on the selected path;
-- in `tools/release-manifest.py generate`, by `git show` of the pinned vendor commit, together with that commit's
-  `verify-files.py` and `private-inputs.json`. A release refuses a vendor commit whose required inputs are still
-  `UNSET`.
+- in `tools/release-manifest.py generate`, read with `git cat-file` from the pinned vendor commit (replace refs
+  ignored), together with that commit's `verify-files.py` and `private-inputs.json`. A release refuses a vendor
+  commit whose required inputs are still `UNSET`;
+- in `tools/release-manifest.py check-tree`, from the checked-out vendor commit of a candidate or release
+  tree, which also takes `privateRoot` as the only place ignored files may be.
 
 `tests/test_vendor_metadata.py` keeps the contract equal to the verifier's own constants. A change to the verifier
 interface changes the contract in the same commit.
 
+## Candidate and release builds
+
+A candidate or release build of the device tree configures only when this checkout is exactly the commit
+the tree's release manifest pins (device `tools/release-manifest.py check-tree`): index equal to `HEAD`, working
+tree equal to the index, no unmerged, skip-worktree or assume-unchanged entry, and no untracked or ignored file
+except the private bytes under `units/<unit>/proprietary/` (the contract's `privateRoot` for the built unit),
+which `verify-files.py` hashes. `.gitignore` therefore hides only that root, so `git status` lists anything
+else that would stop the build. The tests write no bytecode into the checkout; `verify-files.py` imports
+nothing from it.
+
 ## Tests
 
 ```
-python3 -m unittest discover -s tests
+python3 -B -m unittest discover -s tests
 ```
+
+`-B` (or `PYTHONDONTWRITEBYTECODE=1`) keeps `unittest` from writing `tests/__pycache__/` into the checkout.
 
 The tests build synthetic fixtures in temporary directories. They need no proprietary bytes. They accept the
 tracked manifest with `UNSET` or with real pinned hashes; in both cases the real manifest, verified without its

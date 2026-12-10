@@ -7,6 +7,12 @@ hash is accepted as metadata, and verification still fails closed for every UNSE
 pinned record whose bytes are absent. No proprietary byte is read; the real manifest is verified in a
 temporary copy of the layout with an empty proprietary/ folder.
 """
+import sys
+
+# The vendor checkout must stay clean for candidate/release builds (the device tree's
+# release-manifest.py check-tree): no __pycache__ from loading verify-files.py.
+sys.dont_write_bytecode = True
+
 import hashlib
 import importlib.util
 import json
@@ -14,7 +20,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 
@@ -228,6 +233,42 @@ class VerifierContractTest(unittest.TestCase):
                 self.assertEqual(manifest["schemaVersion"], self.contract["manifestSchemaVersion"])
                 for record in manifest["files"].values():
                     self.assertIn(record["requiredWhen"], self.contract["requiredWhen"])
+
+
+class CleanCheckoutContractTest(unittest.TestCase):
+    """A candidate or release build (device tools/release-manifest.py check-tree) accepts the vendor
+    checkout only at the pinned commit with nothing modified, staged, untracked or ignored except under
+    the contract's privateRoot for the unit. .gitignore must therefore hide exactly that root, so that
+    `git status` shows anything else that would stop the build."""
+
+    def test_gitignore_hides_only_the_private_root(self):
+        with open(os.path.join(ROOT, ".gitignore"), encoding="utf-8") as source:
+            rules = [line for line in source.read().splitlines() if line and not line.startswith("#")]
+        root = load_json("verifier-contract.json")["privateRoot"].replace("<unit>", "*")
+        self.assertEqual(rules, [root + "/**", "!" + root + "/.gitkeep"])
+
+    def test_only_private_bytes_are_ignored(self):
+        env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        with tempfile.TemporaryDirectory(prefix="vendor-clean-") as tmp:
+            subprocess.run(["git", "init", "-q", tmp], check=True, capture_output=True, env=env)
+            shutil.copyfile(os.path.join(ROOT, ".gitignore"), os.path.join(tmp, ".gitignore"))
+            for rel in ("units/%s/proprietary/vendor/etc/x.ini" % UNIT, "__pycache__/verify-files.cpython-312.pyc",
+                        "units/%s/notes.txt" % UNIT):
+                path = os.path.join(tmp, rel)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as out:
+                    out.write("x\n")
+            status = subprocess.run(["git", "-C", tmp, "status", "--porcelain", "--untracked-files=all"],
+                                    check=True, capture_output=True, text=True, env=env).stdout.splitlines()
+        self.assertEqual(sorted(status), ["?? .gitignore", "?? __pycache__/verify-files.cpython-312.pyc",
+                                          "?? units/%s/notes.txt" % UNIT])
+
+    def test_tests_write_no_bytecode_into_the_checkout(self):
+        self.assertTrue(sys.dont_write_bytecode)
+        for name in os.listdir(os.path.join(ROOT, "tests")):
+            if name.endswith(".py"):
+                with open(os.path.join(ROOT, "tests", name), encoding="utf-8") as source:
+                    self.assertIn("sys.dont_write_bytecode = True", source.read(), name)
 
 
 if __name__ == "__main__":
