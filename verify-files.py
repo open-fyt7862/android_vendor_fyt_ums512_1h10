@@ -3,6 +3,9 @@
 
 Usage: verify-files.py --unit <unit> [--bluetooth-path-a] --stock-build <value>
 
+verifier-contract.json describes this interface, SCHEMA_VERSION, UNSET and REQUIRED_WHEN for the device
+tree; tests/test_vendor_metadata.py keeps the two equal.
+
 Exit status: 0 when every input required for the selected Bluetooth path is present, pinned and
 byte-identical; 1 for any manifest, provenance or file failure; 2 for a usage error.
 """

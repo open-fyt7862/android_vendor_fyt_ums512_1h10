@@ -9,6 +9,8 @@ configuration inputs that cannot yet be replaced safely.
 ## Layout
 
 ```
+verify-files.py                     tracked: the verifier the device build runs
+verifier-contract.json              tracked: machine-readable description of the verifier interface
 units/<unit>/private-inputs.json    tracked: unit, stock build and pinned sha256 of each input
 units/<unit>/proprietary/.gitkeep   tracked: keeps the folder
 units/<unit>/proprietary/vendor/... ignored by Git: the private bytes, at their /vendor path
@@ -60,10 +62,27 @@ The check fails closed. It rejects:
 
 Files under `proprietary/` that the manifest does not list are ignored.
 
+## Verifier contract
+
+`verifier-contract.json` describes `verify-files.py` for the device tree without any private data: the exact
+argument form, the manifest and private-root paths, the manifest `schemaVersion`, the `UNSET` marker and, for each
+`requiredWhen` value, whether it is required on Bluetooth path A and path B. The device tree reads it twice:
+
+- at every build configuration (`tools/check-stock-files.py`), to check that every stock file the device installs
+  is listed in the unit's `private-inputs.json` and required, so the verifier hashes it, on the selected path;
+- in `tools/release-manifest.py generate`, by `git show` of the pinned vendor commit, together with that commit's
+  `verify-files.py` and `private-inputs.json`. A release refuses a vendor commit whose required inputs are still
+  `UNSET`.
+
+`tests/test_vendor_metadata.py` keeps the contract equal to the verifier's own constants. A change to the verifier
+interface changes the contract in the same commit.
+
 ## Tests
 
 ```
 python3 -m unittest discover -s tests
 ```
 
-The tests build synthetic fixtures in temporary directories. They need no proprietary bytes.
+The tests build synthetic fixtures in temporary directories. They need no proprietary bytes. They accept the
+tracked manifest with `UNSET` or with real pinned hashes; in both cases the real manifest, verified without its
+bytes, fails for every required input (`UNSET` or missing).

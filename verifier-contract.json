@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "verifier": "verify-files.py",
+  "arguments": ["--unit", "<unit>", "[--bluetooth-path-a]", "--stock-build", "<value>"],
+  "manifest": "units/<unit>/private-inputs.json",
+  "manifestSchemaVersion": 1,
+  "privateRoot": "units/<unit>/proprietary",
+  "unset": "UNSET",
+  "requiredWhen": {
+    "always": {"bluetoothPathA": true, "bluetoothPathB": true},
+    "bluetooth-path-a": {"bluetoothPathA": true, "bluetoothPathB": false}
+  }
+}
