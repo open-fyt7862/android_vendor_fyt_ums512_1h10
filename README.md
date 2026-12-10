@@ -6,13 +6,64 @@ Unlike `lineage-17.1`, this branch contains no stock Android vendor image, FYT H
 modules. The Android 15 stack is built from source. Each `units/<unit>/` folder records only the small stock
 configuration inputs that cannot yet be replaced safely.
 
-Private bytes are never committed. Put them under `units/<unit>/proprietary/` and run `verify-files.py --unit
-<unit>`. A build remains fail-closed while a hash is `UNSET`, a file is missing, or bytes differ.
+## Layout
 
-Current inputs:
+```
+units/<unit>/private-inputs.json    tracked: unit, stock build and pinned sha256 of each input
+units/<unit>/proprietary/.gitkeep   tracked: keeps the folder
+units/<unit>/proprietary/vendor/... ignored by Git: the private bytes, at their /vendor path
+```
 
-- `wifi_board_config.ini` and `_aa.ini`: required for SC2355 Wi-Fi.
-- Four `bt_configure_*.ini` files: required only if the Marlin3 Bluetooth path A is selected.
+Private bytes are never committed. `.gitignore` ignores everything under `units/*/proprietary/` except `.gitkeep`.
+
+## Current inputs
+
+| File (under `proprietary/`) | `requiredWhen` | Needed for |
+|---|---|---|
+| `vendor/etc/wifi_board_config.ini`, `vendor/etc/wifi_board_config_aa.ini` | `always` | SC2355 Wi-Fi |
+| `vendor/etc/bluetooth/bt_configure_{pskey,rf}{,_aa}.ini` (four files) | `bluetooth-path-a` | Marlin3 Bluetooth (path A) |
+
+Bluetooth path B (external RTL8761 UART) does not use the Marlin3 INIs, so they are not required for it.
 
 The WCN, GNSS and AGDSP firmware payloads stay in the unit's existing eMMC partitions and are read in place; they
 are not copied into this repository or an Android image.
+
+## Verifying a unit
+
+```
+./verify-files.py --unit <unit> [--bluetooth-path-a] --stock-build <value>
+```
+
+- `--unit` names the folder under `units/`.
+- `--bluetooth-path-a` also requires the `bluetooth-path-a` inputs. Without it the check is for path B and only
+  `always` inputs are required.
+- `--stock-build` must equal the manifest's `stockBuild` (the device tree's `FYT_UNIT_STOCK_BUILD`). It is
+  required, so a unit cannot be verified against the wrong stock firmware by omission.
+
+Exit status is 0 only when every required input is pinned, present and byte-identical; 1 for any manifest,
+provenance or file failure; 2 for a usage error. Options cannot be abbreviated or repeated.
+
+The check fails closed. It rejects:
+
+- a required input whose `sha256` is `UNSET`, or no required inputs at all;
+- a `stockBuild` that is missing, not a build string, or different from `--stock-build`;
+- a manifest that is not exactly `{schemaVersion: 1, unit, stockBuild, files}`, has duplicate JSON keys or
+  `NaN`-style constants, or names a different unit;
+- a record that is not exactly `{requiredWhen, sha256}`, a `requiredWhen` other than `always` or
+  `bluetooth-path-a`, or a `sha256` that is neither `UNSET` nor 64 lowercase hex digits. These are checked for
+  every record, including ones the selected path does not need;
+- unsafe paths (absolute, `..`, `.`, empty or hidden segments, backslashes, characters outside
+  `[A-Za-z0-9._-]`), paths that differ only in case, and a path that is also a parent directory of another;
+- a symlink anywhere from `units/<unit>/` down to the file (unit folder, manifest, `proprietary/`, each directory
+  and the file itself), or anything that is not a regular file;
+- missing files and wrong bytes.
+
+Files under `proprietary/` that the manifest does not list are ignored.
+
+## Tests
+
+```
+python3 -m unittest discover -s tests
+```
+
+The tests build synthetic fixtures in temporary directories. They need no proprietary bytes.
